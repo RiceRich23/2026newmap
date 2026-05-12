@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>近くの図書館を探す</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>📚 近くの図書館を探す</h1>
+      <p class="subtitle">現在地周辺の図書館を検索します</p>
+    </header>
+
+    <div id="controls">
+      <button id="locate-btn" class="btn-primary">
+        <span class="icon">📍</span> 現在地から検索
+      </button>
+      <div id="manual-search">
+        <input type="text" id="city-input" placeholder="市区町村名で検索（例：渋谷区）" />
+        <button id="city-btn" class="btn-secondary">検索</button>
+      </div>
+      <div id="limit-control">
+        <label for="limit-select">表示件数：</label>
+        <select id="limit-select">
+          <option value="10">10件</option>
+          <option value="20" selected>20件</option>
+          <option value="30">30件</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="status-bar">
+      <span id="status-message">「現在地から検索」ボタンを押すか、市区町村名を入力してください。</span>
+    </div>
+
+    <div id="main-content">
+      <div id="map-container">
+        <div id="map"></div>
+      </div>
+      <div id="list-container">
+        <div id="list-header">
+          <h2>図書館一覧 <span id="count-badge"></span></h2>
+        </div>
+        <div id="library-list">
+          <div class="empty-state">
+            <p>検索結果がここに表示されます</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-overlay" class="hidden">
+      <div id="modal">
+        <button id="modal-close">✕</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
